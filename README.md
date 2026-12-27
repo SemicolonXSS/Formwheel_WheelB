@@ -46,3 +46,6 @@ node scripts/check-syntax.cjs
 - 라운드 대결
 
 > 실제 버튼 이름과 지원 모드는 배포 버전에 따라 달라질 수 있습니다.
+
+### Multiplayer v2
+New rooms use Firebase Anonymous Authentication UID ownership at `wheelBattleV2/<code>`. The legacy `wheelBattle` path is not changed. Deploy the reviewed `firebase-security/wheel-battle-v2.rules.json` fragment as part of the existing complete Realtime Database Rules (do not replace unrelated rules). Until the production Rules are deployed, the construction warning remains. Room invitations use four-digit codes and lobby reads are code-based, not a private invitation system. This is a client simulation; spins are not cryptographically fair, but other participants cannot alter opponent actions or invent score deltas.
